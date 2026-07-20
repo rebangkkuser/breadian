@@ -1,0 +1,20 @@
+#!/bin/bash
+
+case "$1" in
+    "")
+        rm -f ~/.bash_history ~/.zsh_history ~/.ash_history ~/.python_history
+        history -c 2>/dev/null
+        unset HISTFILE
+        ;;
+
+    "-v")
+        rm -fv ~/.bash_history ~/.zsh_history ~/.ash_history ~/.python_history
+        history -c 2>/dev/null
+        unset HISTFILE
+        ;;
+
+    *)
+        echo "Unknown option $1"
+        exit 1
+        ;;
+esac
