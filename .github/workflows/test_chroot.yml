@@ -1,0 +1,46 @@
+name: Test Breadian chroot
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  chroot-test:
+    name: Test ARM64 chroot
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y make curl xz-utils qemu-user-static binfmt-support
+
+      - name: Download rootfs
+        run: |
+          cd build
+          make -f arm64.mk install_rootfs
+
+      - name: Extract rootfs
+        run: |
+          cd build
+          mkdir rootfs
+          sudo tar -xJf rootfs.tar.xz -C rootfs
+
+      - name: Enable ARM64 emulation
+        run: |
+          sudo cp /usr/bin/qemu-aarch64-static build/rootfs/usr/bin/
+
+      - name: Test chroot shell
+        run: |
+          sudo chroot build/rootfs /bin/bash -c "echo Breadian chroot OK && uname -m && id"
+
+      - name: Verify filesystem
+        run: |
+          ls -lh build/rootfs
