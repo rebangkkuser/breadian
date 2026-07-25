@@ -67,6 +67,10 @@ Enter the build folder and build
 cd build && chroot-distro build
 ```
 
+or more simple
+```bash
+cd build && make essentials && make -j$(nproc) (proot or chroot)-distro
+```
 ## Releases
 
 ### Breadian 1 "Bacon" (testing)
